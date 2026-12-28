@@ -105,8 +105,11 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      TRUSTED_PROXY_CIDR: 127.0.0.1/32
     ports:
-      - "127.0.0.1:3000:80"
+      - "127.0.0.1:3000:8080"
     security_opt:
       - no-new-privileges:true
     cap_drop:
