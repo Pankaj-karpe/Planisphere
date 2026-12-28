@@ -22,3 +22,4 @@ PyJWT>=2.9,<3            # login tokens
 pyyaml>=6.0.1,<7
 defusedxml>=0.7.1,<1     # safe XML parsing (blocks entity-expansion attacks)
 pgvector>=0.3,<1         # vector column for embeddings
+prometheus-client>=0.21,<1

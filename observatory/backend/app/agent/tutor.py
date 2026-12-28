@@ -31,7 +31,7 @@ def suggest_next(p: Profile, now: datetime, limit: int = 3) -> list[Suggestion]:
             Suggestion(
                 "first-light",
                 "Log your first observation",
-                "Start with the Moon: it is easy to find, and the app records its phase and position for you.",      # noqa: E501   
+                "Start with the Moon: it is easy to find, and the app records its phase and position for you.",  # noqa: E501
                 "/notebook/new?object=moon",
             )
         )
@@ -59,7 +59,7 @@ def suggest_next(p: Profile, now: datetime, limit: int = 3) -> list[Suggestion]:
             Suggestion(
                 "galilean-moons",
                 "Measure the orbital period of a Jupiter moon",
-                f"You have observed Jupiter {p.count('jupiter')} times. Sketch its moons on several nights, "      # noqa: E501
+                f"You have observed Jupiter {p.count('jupiter')} times. Sketch its moons on several nights, "  # noqa: E501
                 "then use the changing positions to estimate one moon's period.",
                 "/objects/jupiter",
                 "gravity",
@@ -70,7 +70,7 @@ def suggest_next(p: Profile, now: datetime, limit: int = 3) -> list[Suggestion]:
             Suggestion(
                 "first-nebula",
                 "Find your first nebula: M42",
-                "You have not logged a deep-sky object yet. The Orion Nebula is bright and easy in binoculars.",       # noqa: E501
+                "You have not logged a deep-sky object yet. The Orion Nebula is bright and easy in binoculars.",  # noqa: E501
                 "/notebook/new?object=m42",
                 "star-formation",
             )
@@ -81,7 +81,7 @@ def suggest_next(p: Profile, now: datetime, limit: int = 3) -> list[Suggestion]:
             Suggestion(
                 "try-binoculars",
                 "Try binoculars",
-                "All your observations so far are naked-eye. Binoculars reveal the Pleiades cluster and Jupiter's moons.",    # noqa: E501
+                "All your observations so far are naked-eye. Binoculars reveal the Pleiades cluster and Jupiter's moons.",  # noqa: E501
                 "/notebook/new?object=m45",
                 "stellar-magnitude",
             )

@@ -17,6 +17,7 @@ from app.config import Settings, get_settings
 from app.core.cache import Cache
 from app.core.errors import register_error_handlers
 from app.core.logging import setup_logging
+from app.core.metrics import MetricsMiddleware, start_metrics_server
 from app.core.middleware import (
     BodySizeLimitMiddleware,
     RequestContextMiddleware,
@@ -35,6 +36,10 @@ log = logging.getLogger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Runs once at startup (before `yield`) and once at shutdown (after)."""
     settings: Settings = app.state.settings
+
+    # Skipped in tests so many app instances do not fight over one port.
+    if settings.metrics_enabled and settings.app_env != "test":
+        start_metrics_server(settings.metrics_host, settings.metrics_port)
 
     cache = Cache()
     await cache.connect(settings.redis_url.get_secret_value())
@@ -107,7 +112,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.add_middleware(RequestContextMiddleware)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_host_list)
-
+    app.add_middleware(MetricsMiddleware)
     register_error_handlers(app)
     app.include_router(api_router)
     return app

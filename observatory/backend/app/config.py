@@ -76,6 +76,13 @@ class Settings(BaseSettings):
         "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
     )
 
+    # ---------- Metrics (Prometheus) ----------
+    # Served on a SEPARATE port from the API. The ingress only routes the API port, so
+    # /metrics can never be reached from the internet. Prometheus scrapes it inside the cluster.
+    metrics_enabled: bool = True
+    metrics_host: str = "0.0.0.0"  # noqa: S104  (inside a container; a NetworkPolicy limits who can reach it)
+    metrics_port: int = Field(default=9102, ge=1024, le=65535)
+
     # ---------- Helpers ----------
     @field_validator("log_level", mode="before")
     @classmethod
