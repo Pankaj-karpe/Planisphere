@@ -1,0 +1,68 @@
+# Runs on GitHub every time you push or open a pull request that touches
+# backend code. It checks style and runs tests, so broken code gets caught early.
+
+name: BACKEND CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/ci-backend.yml"]
+  pull_request:
+    paths: ["backedn/**", ".github/workflows/ci-backend.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    # Temporary Postgres and Redis just for the test run.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test"
+          --health-interval 5s 
+          --health-timeout 3s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL: postgresql+psycopg://test:test@localhost:5432/test
+      REDIS_URL: redis://localhost:6379/0
+      JWT_SECRET: ci-only-secret
+      APP_ENV: test
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        if: hashFiles('backend/requirements/dev.txt') != ''
+        run: pip install -r requirements/dev.txt
+
+      - name: Lint (ruff)
+        if: hashFiles('backend/pyproject.toml') != ''
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run migrations
+        if: hashFiles('backend/alembic.ini') != ''
+        run: alembic upgrade head
+
+      - name: Run tests
+        if: hashFiles('backend/tests/conftest.py') != ''
+        run: pytest -q

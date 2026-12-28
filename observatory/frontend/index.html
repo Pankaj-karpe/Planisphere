@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="space">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050814" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Observatory</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Runs BEFORE the first paint so night mode never flashes bright.
+         It is a separate file (not inline) because our security policy
+         forbids inline scripts. Vite may warn that it "can't be bundled": ignore. -->
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Observatory needs JavaScript to draw the sky.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

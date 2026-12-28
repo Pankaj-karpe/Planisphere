@@ -1,0 +1,28 @@
+# Project metadata + tool settings (linter, tests).
+# Dependencies live in requirements/*.txt, not here.
+
+[project]
+name = "observatory-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+# S = "bandit" security rules: ruff flags risky code (eval, weak hashes,
+# hardcoded passwords, unsafe subprocess) automatically.
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "C4", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests may use `assert` and fake passwords.
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/download_ephemeris.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

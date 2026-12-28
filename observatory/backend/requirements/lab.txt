@@ -1,0 +1,5 @@
+# Heavy scientific stack, only for the Lab station (Section 15).
+-r base.txt
+numpy>=2.0
+astropy>=6.1
+lightkurve>=2.5

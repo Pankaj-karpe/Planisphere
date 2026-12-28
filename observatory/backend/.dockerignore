@@ -1,0 +1,19 @@
+# Keeps secrets and junk OUT of the Docker image.
+.env
+.env.*
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+# Big data is mounted as a volume, never baked into the image.
+data/ephemeris
+data/catalogs
+data/light_pollution
+data/tles
+data/lightcurves
+tests
+.github
+*.md

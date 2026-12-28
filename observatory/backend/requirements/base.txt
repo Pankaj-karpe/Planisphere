@@ -1,0 +1,24 @@
+# Runtime dependencies. Ranges, not exact pins, because I can't verify the
+# newest patch versions from here. After your first successful build, run
+#   pip freeze > requirements/lock.txt
+# and `pip-audit` to check for known vulnerabilities (CI should run it too).
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+pydantic>=2.9,<3
+pydantic-settings>=2.7,<3
+redis>=5.2,<8
+async-timeout>=4.0.3   # needed when runtime Python is < 3.11.3 (distroless)
+celery>=5.4,<6
+sqlalchemy[asyncio]>=2.0.36,<3
+alembic>=1.14,<2
+psycopg[binary]>=3.2,<4    # "binary" bundles libpq, so distroless needs no system libs
+httpx>=0.27,<1        # downloads (also used by weather/space-weather in Section 5)
+rasterio>=1.4,<2      # reads the light-pollution GeoTIFF (bundles its own GDAL wheels)
+skyfield>=1.49,<2     # astronomy calculations (installs numpy too)
+pydantic[email]>=2.9,<3
+openai>=1.50,<3         # OpenAi API client
+argon2-cffi>=23.1        # password hashing
+PyJWT>=2.9,<3            # login tokens
+pyyaml>=6.0.1,<7
+defusedxml>=0.7.1,<1     # safe XML parsing (blocks entity-expansion attacks)
+pgvector>=0.3,<1         # vector column for embeddings

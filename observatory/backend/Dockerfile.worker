@@ -1,0 +1,38 @@
+# ---------- Stage 1: builder ----------
+FROM python:3.11-slim-bookworm AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+WORKDIR /build
+COPY requirements/ ./requirements/
+
+# INSTALL_LAB=true adds the heavy astronomy libraries (Section 15).
+ARG INSTALL_LAB=false
+RUN pip install -r requirements/base.txt \
+ && if [ "$INSTALL_LAB" = "true" ]; then pip install -r requirements/lab.txt; fi
+
+
+# ---------- Stage 2: runtime (distroless) ----------
+FROM gcr.io/distroless/python3-debian12:nonroot AS runtime
+
+ENV PYTHONPATH=/opt/venv/lib/python3.11/site-packages \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /opt/venv /opt/venv
+COPY --chown=nonroot:nonroot . .
+
+USER nonroot
+
+# Workers don't serve HTTP, so there's nothing to health-check.
+HEALTHCHECK NONE
+
+# worker: this CMD. beat: override `command` in compose with "beat".
+CMD ["-m", "celery", "-A", "app.workers.celery_app", "worker", "--loglevel=info"]

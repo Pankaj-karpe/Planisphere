@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --c-bg: 5 8 20;
+  --c-surface: 12 17 34;
+  --c-surface-2: 20 27 52;
+  --c-border: 40 52 90;
+  --c-text: 232 238 252;
+  --c-muted: 148 160 190;
+  --c-accent: 124 156 255;
+  --c-accent-warm: 255 190 110;
+  --c-success: 90 214 160;
+  --c-warning: 255 200 87;
+  --c-danger: 255 107 107;
+}
+
+:root[data-theme='night'] {
+  --c-bg: 0 0 0;
+  --c-surface: 20 0 0;
+  --c-surface-2: 36 0 0;
+  --c-border: 100 0 0;
+  --c-text: 255 70 60;
+  --c-muted: 180 45 38;
+  --c-accent: 255 80 60;
+  --c-accent-warm: 210 55 35;
+  --c-success: 255 100 70;
+  --c-warning: 255 120 50;
+  --c-danger: 255 60 60;
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--c-bg));
+    background-image: radial-gradient(60rem 40rem at 70% -10%, rgb(var(--c-accent) / 0.1), transparent 60%);
+    background-repeat: no-repeat;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { @apply font-sans text-ink antialiased; min-height: 100dvh; background: transparent; }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(var(--c-accent) / 0.35);
+  }
+}
+
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion='system'] *,
+  :root[data-motion='system'] *::before,
+  :root[data-motion='system'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

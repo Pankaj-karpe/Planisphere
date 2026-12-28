@@ -1,0 +1,14 @@
+/* A full-screen red "filter" laid over everything (including the 3D canvas).
+   mix-blend-mode: multiply keeps only the red channel of whatever is below,
+   so even a stray blue star texture comes out red.
+   pointer-events: none = it never blocks clicks.
+   Tip: also lower your phone's brightness. The filter can't dim the backlight. */
+:root[data-theme='night'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: rgb(255 0 0);
+  mix-blend-mode: multiply;
+}

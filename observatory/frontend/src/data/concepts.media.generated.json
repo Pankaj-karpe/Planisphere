@@ -1,0 +1,316 @@
+{
+  "items": {
+    "light-and-spectra": {
+      "file": "/images/concepts/light-and-spectra.jpg",
+      "title": "Space Shuttle Project",
+      "credit": "MSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/9500977",
+      "verified": false
+    },
+    "stellar-magnitude": {
+      "file": "/images/concepts/stellar-magnitude.jpg",
+      "title": "History of Hubble Space Telescope (HST)",
+      "credit": "MSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/0301627",
+      "verified": false
+    },
+    "gravity": {
+      "file": "/images/concepts/gravity.jpg",
+      "title": "Gravitational Lensing Graphic",
+      "credit": "NASA, ESA and D. Player (STScI) / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA23641",
+      "verified": false
+    },
+    "binary-systems": {
+      "file": "/images/concepts/binary-systems.jpg",
+      "title": "Birth of an Earth-like Planet Artist Xoncept",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA09931",
+      "verified": false
+    },
+    "gas-clouds": {
+      "file": "/images/concepts/gas-clouds.jpg",
+      "title": "Protostellar Disk L1157",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA04211",
+      "verified": false
+    },
+    "nuclear-fusion": {
+      "file": "/images/concepts/nuclear-fusion.jpg",
+      "title": "Magnetic Field Portrayed",
+      "credit": "NASA/GSFC/Solar Dynamics Observatory / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA22662",
+      "verified": false
+    },
+    "star-formation": {
+      "file": "/images/concepts/star-formation.jpg",
+      "title": "Orion Nebula and Bow Shock",
+      "credit": "NASA and the Hubble Heritage Team STScI/AURA / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA04227",
+      "verified": false
+    },
+    "protostar": {
+      "file": "/images/concepts/protostar.jpg",
+      "title": "The Tadpole and the Wriggler",
+      "credit": "NASA/JPL-Caltech/ESA, the Hubble Heritage Team STScI/AURA and IPHAS / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA18168",
+      "verified": false
+    },
+    "main-sequence": {
+      "file": "/images/concepts/main-sequence.jpg",
+      "title": "Image of Sun From NASA's Solar Dynamics Observatory",
+      "credit": "NASA/GSFC/Solar Dynamics Observatory / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA26681",
+      "verified": false
+    },
+    "stellar-mass": {
+      "file": "/images/concepts/stellar-mass.jpg",
+      "title": "WFPC2 Image of the Variable Star Eta Carinae",
+      "credit": "NASA, ESA and the Hubble SM4 ERO Team / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA20294",
+      "verified": false
+    },
+    "hr-diagram": {
+      "file": "/images/concepts/hr-diagram.jpg",
+      "title": "Hubble Revisits a Globular Cluster’s Age",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001017",
+      "verified": false
+    },
+    "red-giant": {
+      "file": "/images/concepts/red-giant.jpg",
+      "title": "Flickering Aldebaran #1",
+      "credit": "NASA/JPL/Space Science Institute / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA08283",
+      "verified": false
+    },
+    "planetary-nebula": {
+      "file": "/images/concepts/planetary-nebula.jpg",
+      "title": "Hubble reveals the Ring Nebula’s true shape",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001464",
+      "verified": false
+    },
+    "electron-degeneracy": {
+      "file": "/images/concepts/electron-degeneracy.jpg",
+      "title": "Hubble Witnesses Massive Comet-Like Object Pollute Atmosphere of a White Dwarf",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000131",
+      "verified": false
+    },
+    "white-dwarf": {
+      "file": "/images/concepts/white-dwarf.jpg",
+      "title": "Preview of a Forthcoming Supernova",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001783",
+      "verified": false
+    },
+    "chandrasekhar-limit": {
+      "file": "/images/concepts/chandrasekhar-limit.jpg",
+      "title": "Kepler Beyond Planets: Finding Exploding Stars (Type Ia Supernova from a White Dwarf Merger)",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA22353",
+      "verified": false
+    },
+    "massive-stars": {
+      "file": "/images/concepts/massive-stars.jpg",
+      "title": "WFPC2 Image of the Variable Star Eta Carinae",
+      "credit": "NASA, ESA and the Hubble SM4 ERO Team / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA20294",
+      "verified": false
+    },
+    "supergiant": {
+      "file": "/images/concepts/supergiant.jpg",
+      "title": "Betelgeuse Enigmatic Environment",
+      "credit": "ESA/Herschel/PACS/L. Decin et al. / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA16680",
+      "verified": false
+    },
+    "iron-core": {
+      "file": "/images/concepts/iron-core.jpg",
+      "title": "Kepler Supernova Remnant: A View from Chandra X-Ray Observatory",
+      "credit": "Chandra X-Ray Observatory / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA06908",
+      "verified": false
+    },
+    "core-collapse": {
+      "file": "/images/concepts/core-collapse.jpg",
+      "title": "History of Hubble Space Telescope (HST)",
+      "credit": "MSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/0400393",
+      "verified": false
+    },
+    "supernova": {
+      "file": "/images/concepts/supernova.jpg",
+      "title": "New Suspect Identified in Supernova Explosion",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001060",
+      "verified": false
+    },
+    "nucleosynthesis": {
+      "file": "/images/concepts/nucleosynthesis.jpg",
+      "title": "Cassiopeia A: Death Becomes Her",
+      "credit": "NASA/JPL-Caltech/STScI/CXC/SAO<br /> Animation: NASA/JPL-Caltech/Univ. of Ariz./STScI/CXC/SAO / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA03519",
+      "verified": false
+    },
+    "supernova-remnant": {
+      "file": "/images/concepts/supernova-remnant.jpg",
+      "title": "Most Detailed Image of the Crab Nebula",
+      "credit": "NASA/ESA/JPL/Arizona State Univ. / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA03606",
+      "verified": false
+    },
+    "type-ia-supernova": {
+      "file": "/images/concepts/type-ia-supernova.jpg",
+      "title": "Vivid View of Tycho Supernova Remnant",
+      "credit": "MPIA/NASA/Calar Alto Observatory / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA11435",
+      "verified": false
+    },
+    "angular-momentum": {
+      "file": "/images/concepts/angular-momentum.jpg",
+      "title": "Gargantuan Super Spiral Galaxies Loom Large in the Cosmos",
+      "credit": "SDSS / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA20064",
+      "verified": false
+    },
+    "neutron-degeneracy": {
+      "file": "/images/concepts/neutron-degeneracy.jpg",
+      "title": "LMC P3",
+      "credit": "Chandra X-ray Observatory Center / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/deml241_lmc_p3_circled",
+      "verified": false
+    },
+    "neutron-star": {
+      "file": "/images/concepts/neutron-star.jpg",
+      "title": "Different Types of Neutron Stars (Illustration)",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA23863",
+      "verified": false
+    },
+    "magnetar": {
+      "file": "/images/concepts/magnetar.jpg",
+      "title": "A Magnetar Loses Mass (Artist's Concept)",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA26274",
+      "verified": false
+    },
+    "pulsar": {
+      "file": "/images/concepts/pulsar.jpg",
+      "title": "History of Chandra X-Ray Observatory",
+      "credit": "MSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/0401581",
+      "verified": false
+    },
+    "crab-pulsar": {
+      "file": "/images/concepts/crab-pulsar.jpg",
+      "title": "Versatile Instrument to Scout for Kuiper Belt Objects",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA20347",
+      "verified": false
+    },
+    "pulsar-timing": {
+      "file": "/images/concepts/pulsar-timing.jpg",
+      "title": "Fermi's Motion Produces a Study in Spirograph",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001547",
+      "verified": false
+    },
+    "millisecond-pulsar": {
+      "file": "/images/concepts/millisecond-pulsar.jpg",
+      "title": "Ancient Planet in a Globular Cluster Core",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002090",
+      "verified": false
+    },
+    "black-hole": {
+      "file": "/images/concepts/black-hole.jpg",
+      "title": "Behemoth Black Hole Found in an Unlikely Place",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o",
+      "verified": false
+    },
+    "event-horizon": {
+      "file": "/images/concepts/event-horizon.jpg",
+      "title": "Spitzer Captures Messier 87",
+      "credit": "NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA23122",
+      "verified": false
+    },
+    "accretion-disk": {
+      "file": "/images/concepts/accretion-disk.jpg",
+      "title": "Echo Mapping in a Black Hole Accretion Disk and Torus (Animation)",
+      "credit": "NASA/JPL-Caltech / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA23866",
+      "verified": false
+    },
+    "general-relativity": {
+      "file": "/images/concepts/general-relativity.jpg",
+      "title": "Hubble Frontier Fields view of MACSJ0717.5+3745",
+      "credit": "GSFC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/hubble-spies-big-bang-frontiers_22202541749_o",
+      "verified": false
+    },
+    "spacetime": {
+      "file": "/images/concepts/spacetime.jpg",
+      "title": "VANDENBERG AFB, CALIF. -  Logos identify the mission of this Delta II rocket that will launch the Gravity Probe B experiment, developed by Stanford University, Lockheed Martin and NASA’s Marshall Spac",
+      "credit": "KSC / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-03pd2881",
+      "verified": false
+    },
+    "gravitational-waves": {
+      "file": "/images/concepts/gravitational-waves.jpg",
+      "title": "Gravity Wave Detectors",
+      "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA24129",
+      "verified": false
+    },
+    "binary-merger": {
+      "file": "/images/concepts/binary-merger.jpg",
+      "title": "A Tidal Disruption Event in Arp299B",
+      "credit": "NRAO/AUI/NSF/NASA/STScI / NASA Image and Video Library",
+      "license": "NASA media usage guidelines: generally public domain; check the item page",
+      "sourceUrl": "https://images.nasa.gov/details/PIA22356",
+      "verified": false
+    }
+  }
+}

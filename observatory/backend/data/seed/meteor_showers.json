@@ -1,0 +1,68 @@
+{
+  "showers": [
+    {"slug": "quadrantids", "name": "Quadrantids", "iau_code": "QUA",
+     "start_month": 12, "start_day": 28, "peak_month": 1, "peak_day": 3, "end_month": 1, "end_day": 12,
+     "zhr": 110, "radiant_ra_deg": 230.0, "radiant_dec_deg": 49.0, "velocity_km_s": 41.0,
+     "parent_body": "2003 EH1", "notes": "Sharp, short peak of a few hours."},
+
+    {"slug": "lyrids", "name": "Lyrids", "iau_code": "LYR",
+     "start_month": 4, "start_day": 14, "peak_month": 4, "peak_day": 22, "end_month": 4, "end_day": 30,
+     "zhr": 18, "radiant_ra_deg": 271.0, "radiant_dec_deg": 34.0, "velocity_km_s": 49.0,
+     "parent_body": "C/1861 G1 Thatcher", "notes": null},
+
+    {"slug": "eta-aquariids", "name": "Eta Aquariids", "iau_code": "ETA",
+     "start_month": 4, "start_day": 19, "peak_month": 5, "peak_day": 6, "end_month": 5, "end_day": 28,
+     "zhr": 50, "radiant_ra_deg": 338.0, "radiant_dec_deg": -1.0, "velocity_km_s": 66.0,
+     "parent_body": "1P/Halley", "notes": "Best from tropical and southern latitudes."},
+
+    {"slug": "alpha-capricornids", "name": "Alpha Capricornids", "iau_code": "CAP",
+     "start_month": 7, "start_day": 3, "peak_month": 7, "peak_day": 30, "end_month": 8, "end_day": 15,
+     "zhr": 5, "radiant_ra_deg": 307.0, "radiant_dec_deg": -10.0, "velocity_km_s": 23.0,
+     "parent_body": "169P/NEAT", "notes": "Few meteors, but often slow and bright."},
+
+    {"slug": "southern-delta-aquariids", "name": "Southern Delta Aquariids", "iau_code": "SDA",
+     "start_month": 7, "start_day": 12, "peak_month": 7, "peak_day": 30, "end_month": 8, "end_day": 23,
+     "zhr": 25, "radiant_ra_deg": 340.0, "radiant_dec_deg": -16.0, "velocity_km_s": 41.0,
+     "parent_body": "96P/Machholz", "notes": null},
+
+    {"slug": "perseids", "name": "Perseids", "iau_code": "PER",
+     "start_month": 7, "start_day": 17, "peak_month": 8, "peak_day": 12, "end_month": 8, "end_day": 24,
+     "zhr": 100, "radiant_ra_deg": 48.0, "radiant_dec_deg": 58.0, "velocity_km_s": 59.0,
+     "parent_body": "109P/Swift-Tuttle", "notes": "Best viewed after midnight."},
+
+    {"slug": "draconids", "name": "Draconids", "iau_code": "DRA",
+     "start_month": 10, "start_day": 6, "peak_month": 10, "peak_day": 8, "end_month": 10, "end_day": 10,
+     "zhr": 10, "radiant_ra_deg": 262.0, "radiant_dec_deg": 54.0, "velocity_km_s": 20.0,
+     "parent_body": "21P/Giacobini-Zinner", "notes": "Usually weak; occasional outbursts. Best in the evening."},
+
+    {"slug": "orionids", "name": "Orionids", "iau_code": "ORI",
+     "start_month": 10, "start_day": 2, "peak_month": 10, "peak_day": 21, "end_month": 11, "end_day": 7,
+     "zhr": 20, "radiant_ra_deg": 95.0, "radiant_dec_deg": 16.0, "velocity_km_s": 66.0,
+     "parent_body": "1P/Halley", "notes": null},
+
+    {"slug": "southern-taurids", "name": "Southern Taurids", "iau_code": "STA",
+     "start_month": 9, "start_day": 28, "peak_month": 11, "peak_day": 5, "end_month": 12, "end_day": 2,
+     "zhr": 5, "radiant_ra_deg": 52.0, "radiant_dec_deg": 13.0, "velocity_km_s": 27.0,
+     "parent_body": "2P/Encke", "notes": "Slow meteors, occasional fireballs."},
+
+    {"slug": "northern-taurids", "name": "Northern Taurids", "iau_code": "NTA",
+     "start_month": 10, "start_day": 20, "peak_month": 11, "peak_day": 12, "end_month": 12, "end_day": 10,
+     "zhr": 5, "radiant_ra_deg": 58.0, "radiant_dec_deg": 22.0, "velocity_km_s": 29.0,
+     "parent_body": "2P/Encke", "notes": null},
+
+    {"slug": "leonids", "name": "Leonids", "iau_code": "LEO",
+     "start_month": 11, "start_day": 6, "peak_month": 11, "peak_day": 17, "end_month": 11, "end_day": 30,
+     "zhr": 15, "radiant_ra_deg": 152.0, "radiant_dec_deg": 22.0, "velocity_km_s": 71.0,
+     "parent_body": "55P/Tempel-Tuttle", "notes": "Rare meteor storms in some years."},
+
+    {"slug": "geminids", "name": "Geminids", "iau_code": "GEM",
+     "start_month": 12, "start_day": 4, "peak_month": 12, "peak_day": 14, "end_month": 12, "end_day": 20,
+     "zhr": 150, "radiant_ra_deg": 112.0, "radiant_dec_deg": 33.0, "velocity_km_s": 35.0,
+     "parent_body": "3200 Phaethon", "notes": "One of the most reliable showers."},
+
+    {"slug": "ursids", "name": "Ursids", "iau_code": "URS",
+     "start_month": 12, "start_day": 17, "peak_month": 12, "peak_day": 22, "end_month": 12, "end_day": 26,
+     "zhr": 10, "radiant_ra_deg": 217.0, "radiant_dec_deg": 76.0, "velocity_km_s": 33.0,
+     "parent_body": "8P/Tuttle", "notes": "Best from northern latitudes."}
+  ]
+}

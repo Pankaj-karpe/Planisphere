@@ -1,0 +1,10 @@
+# Landing pages only. Replace each with the specific page you actually checked
+# when you review a concept. Every concept must keep at least two sources.
+sources:
+  nasa-universe: {title: "NASA Science: Universe", publisher: NASA, url: "https://science.nasa.gov/universe/"}
+  nasa-science: {title: "NASA Science", publisher: NASA, url: "https://science.nasa.gov/"}
+  openstax-astronomy: {title: "Astronomy 2e (free textbook)", publisher: OpenStax, url: "https://openstax.org/details/books/astronomy-2e"}
+  esa-science: {title: "ESA Space Science", publisher: ESA, url: "https://www.esa.int/Science_Exploration/Space_Science"}
+  hubblesite: {title: "HubbleSite", publisher: NASA/ESA, url: "https://hubblesite.org/"}
+  chandra: {title: "Chandra X-ray Observatory", publisher: "Chandra X-ray Center", url: "https://chandra.harvard.edu/"}
+  ligo: {title: "LIGO Laboratory", publisher: Caltech/MIT, url: "https://www.ligo.caltech.edu/"}

@@ -1,0 +1,44 @@
+{
+  "name": "observatory-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "types:generate": "openapi-typescript http://localhost:8000/openapi.json -o src/types/api.generated.ts",
+    "assets": "node scripts/fetch-assets.mjs",
+    "media": "node scripts/build-concept-media.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "@tanstack/react-query": "^5.59.0",
+    "clsx": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.8",
+    "three": "^0.188.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "autoprefixer": "^10.7.1",
+    "jsdom": "latest",
+    "openapi-typescript": "^7.4.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "3.4",
+    "typescript": "~5.6.3",
+    "vite": "^8.0.0",
+    "vitest": "latest"
+  }
+}

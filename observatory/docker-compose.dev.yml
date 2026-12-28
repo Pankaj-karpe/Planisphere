@@ -1,0 +1,49 @@
+# DEV OVERRIDE. Docker merges this on top of docker-compose.yml when you run:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# The Makefile does that for you.
+#
+# Idea: the base file is "production-like" (nothing exposed to your machine).
+# This file adds the conveniences you want while developing.
+
+services:
+  # Expose the DB and Redis on your laptop so you can connect with a GUI
+  # tool (DBeaver, TablePlus) or run the backend outside Docker.
+  postgres:
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  # Backend in dev mode: code is mounted from your disk and the server
+  # auto-reloads when you save a file.
+  backend:
+    build:
+      args:
+        INSTALL_DEV: "true"     # installs pytest + ruff inside the image
+    command: ["-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--no-server-header", "--no-access-log"]
+    environment:
+      WATCHFILES_FORCE_POLLING: "true"   # makes auto-reload work on Windows/Docker Desktop
+    volumes:
+      - ./backend:/app
+
+  worker:
+    volumes:
+      - ./backend:/app
+
+  # Frontend in dev mode: Vite dev server with hot reload instead of the
+  # nginx production build.
+  frontend:
+    build:
+      context: ./frontend
+      target: dev   # requires a "dev" stage in frontend/Dockerfile (Section 6)
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "3000"]
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+      VITE_USE_POLLING: "true"
+    ports: !override
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules   # keep the container's node_modules, don't overwrite
