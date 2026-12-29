@@ -1,0 +1,71 @@
+# Smoke test: create a real (temporary) Kubernetes cluster inside the CI runner, deploy the
+# exact images just built, and check the API answers. The cluster is destroyed when the job
+# ends. This does NOT touch GCP.
+name: Deploy to kind (smoke test)
+
+on:
+  workflow_run:
+    workflows: ["Build and push"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  smoke:
+    # Only if the build succeeded.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: observatory
+          config: deploy/kind/kind-ci.yaml   # same as kind-config.yaml but WITHOUT the host mount
+
+      - name: Pull the images built for this commit and load them into kind
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for n in observatory-backend observatory-web; do
+            docker pull ghcr.io/$OWNER/$n:$SHA
+            docker tag  ghcr.io/$OWNER/$n:$SHA $n:ci
+            kind load docker-image $n:ci --name observatory
+          done
+
+      - name: Apply the dev overlay with the CI image tag
+        run: |
+          kubectl create namespace observatory
+          cd deploy/k8s/overlays/dev
+          cp secrets.example.env secrets.dev.env     # fake values, throwaway cluster
+          kustomize edit set image observatory-backend=observatory-backend:ci observatory-web=observatory-web:ci
+          cd -
+          kubectl apply -k deploy/k8s/overlays/dev
+
+      - name: Wait for everything to become ready
+        run: |
+          kubectl -n observatory wait --for=condition=complete job/migrate --timeout=240s
+          kubectl -n observatory rollout status deploy/backend --timeout=240s
+          kubectl -n observatory rollout status deploy/frontend --timeout=120s
+
+      - name: Smoke test through the frontend (nginx -> API -> Postgres and Redis)
+        run: |
+          kubectl -n observatory port-forward svc/frontend 8080:80 &
+          sleep 5
+          curl -fsS http://localhost:8080/healthz
+          curl -fsS http://localhost:8080/api/v1/health/ready | tee /dev/stderr | grep -q '"database":"ok"'
+
+      - name: Show diagnostics if anything failed
+        if: failure()
+        run: |
+          kubectl -n observatory get pods -o wide
+          kubectl -n observatory describe pods | tail -n 120
+          kubectl -n observatory logs deploy/backend --tail=80 || true

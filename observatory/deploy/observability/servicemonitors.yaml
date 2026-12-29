@@ -1,0 +1,12 @@
+# A ServiceMonitor tells Prometheus: "scrape every Service matching this selector, on the port
+# NAMED 'metrics', every 30 s". It is how the pull model finds targets that come and go.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: observatory-backend
+  namespace: observatory 
+spec:
+  selector:
+    matchLabels: {app: backend}
+  endpoints:
+    - {port: metrics, interval: 30s, path: /metrics}

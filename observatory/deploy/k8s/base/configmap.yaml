@@ -1,0 +1,22 @@
+# Non-secret settings. Same keys as .env, so the app code does not change (12-factor).
+# Secrets (DB password, JWT secret, API key) live in a Secret, never here.
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: observatory-config
+data:
+  APP_ENV: "production"
+  LOG_LEVEL: "INFO"
+  # The Service names below are real DNS names inside the cluster.
+  REDIS_URL: "redis://redis:6379/0"
+  # Kubelet probes call the pod by IP; the app rejects unknown Host headers (TrustedHost),
+  # so the probes send "Host: localhost" and we allow it plus the Service name.
+  ALLOWED_HOSTS: "localhost,backend,observatory.local"
+  CORS_ORIGINS: "http://localhost:8080"
+  LLM_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai"
+  LLM_MODEL: "gemini-2.5-flash"
+  METRICS_PORT: "9102"
+  # Trust X-Forwarded-For only from the frontend pods' network (pod CIDR of kind).
+  # Never "*": that would let anyone fake their IP and escape rate limits.
+  UVICORN_FORWARDED_ALLOW_IPS: "10.244.0.0/16"

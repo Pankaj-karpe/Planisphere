@@ -1,0 +1,79 @@
+# Postgres as a StatefulSet (dev only; prod uses Cloud SQL).
+#
+# Why a StatefulSet and a HEADLESS Service (clusterIP: None)?
+#  - A Deployment's pods are interchangeable and get random names. A database pod is not:
+#    it owns a disk and needs a stable identity.
+#  - StatefulSet pods are named postgres-0, postgres-1, ... and keep the same PersistentVolume
+#    when rescheduled.
+#  - A headless Service creates no virtual IP; DNS returns the pod itself, giving each pod a
+#    stable name: postgres-0.postgres.<namespace>.svc. That is what replication setups need.
+#    (We run one replica, but this is the pattern you must be able to explain.)
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres 
+  labels: {app: postgres}
+spec:
+  clusterIP: None     # headless
+  selector: {app: postgres}
+  ports: 
+    - {name: pg, port: 5432, targetPort: pg}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  serviceName: postgres  # must match the headless Service above
+  replicas: 1
+  selector: 
+    matchLabels: {app: postgres}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999     # postgres user in the image
+        fsGroup: 999       # volume files become group-writable for that user
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: pgvector/pgvector:pg16   # pgvector is needed by migration 0001
+          ports:
+            - {name: pg, containerPort: 5432}
+          env:
+            - name:  POSTGRES_USER
+              valueFrom: {secretKeyRef: {name: observatory-secrets, key: POSTGRES_USER}}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: observatory-secrets, key: POSTGRES_PASSWORD}}
+            - name: POSTGRES_DB
+              valueFrom: {secretKeyRef: {name: observatory-secrets, key: POSTGRES_DB}}
+            # initdb refuses a data dir that is the volume root (it contains lost+found).
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          # Readiness = "send me traffic"; liveness = "restart me". pg_isready is cheap and safe.
+          readinessProbe:
+            exec: {command: [sh, -c, "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]}
+            periodSeconds: 5
+          livenessProbe:
+            exec: {command: [sh, -c, "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: run, mountPath: /var/run/postgresql}   # the socket dir must be writable
+      volumes:
+        - name: run
+          emptyDir: {}
+  # One PersistentVolumeClaim per pod, created automatically; it survives pod deletion.
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}

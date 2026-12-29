@@ -1,0 +1,44 @@
+# Celery worker: runs background jobs (Daily Wonder, embeddings). Phase F adds KEDA scaling.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: {app: worker}
+spec:
+  replicas: 1
+  selector: 
+    matchLabels: {app: worker}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      terminationGracePeriodSeconds: 60    # let a running task finish (acks_late retries if killed)
+      securityContext: {runAsNonRoot: true, runAsUser: 65532, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: worker
+          image: observatory-backend:dev
+          args: ["-m", "celery", "-A", "app.workers.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+          envFrom:
+            - configMapRef: {name: observatory-config}
+            - secretRef: {name: observatory-secrets}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          # Liveness: ask the worker to answer a Celery ping. A hung worker gets restarted.
+          env:
+            - name: POD_NAME            # Celery's node name is celery@<pod name>
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          livenessProbe:
+            exec:
+              command: ["python3", "-m", "celery", "-A", "app.workers.celery_app", "inspect", "ping", "-d", "celery@$(POD_NAME)", "-t", "5"]
+            initialDelaySeconds: 45
+            periodSeconds: 60
+            timeoutSeconds: 15
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}

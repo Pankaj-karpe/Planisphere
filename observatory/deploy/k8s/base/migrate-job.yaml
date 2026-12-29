@@ -1,0 +1,29 @@
+# Runs "alembic upgrade head" once. A Job (not a step inside the API start-up) because with
+# 3 API replicas starting together, 3 migrations would race each other.
+# Rule for canary safety: every migration must be backward compatible with the previous
+# app version (add columns/tables; do not drop or rename in the same release).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+spec:
+  backoffLimit: 4  # retry (Postgres may still be starting)
+  ttlSecondsAfterFinished: 600      # clean up the finished pod after 10 minutes
+  template:
+    spec:
+      restartPolicy: OnFailure
+      securityContext: {runAsNonRoot: true, runAsUser: 65532, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: migrate
+          image: observatory-backend:dev        # replaced per environment by Kustomize
+          args: ["-m", "alembic", "upgrade", "head"]   # distroless: entrypoint is python3
+          envFrom:
+            - configMapRef: {name: observatory-config}
+            - secretRef: {name: observatory-secrets}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}

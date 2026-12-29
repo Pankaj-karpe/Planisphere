@@ -1,0 +1,6 @@
+# Promtail runs on every node, reads container log files, adds Kubernetes labels (namespace,
+# pod, app) and ships them to Loki. Our app logs are JSON, so "| json" in LogQL can filter
+# on fields such as request_id or level.
+config:
+  clients:
+    - url: http://loki-gateway.monitoring.svc.cluster.local/loki/api/v1/push

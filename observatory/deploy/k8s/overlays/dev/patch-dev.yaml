@@ -1,0 +1,35 @@
+# Strategic-merge patches applied on top of base for kind.
+# 1) Relax production-only strictness for http://localhost.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: observatory-config}
+data:
+  APP_ENV: development
+  LOG_LEVEL: DEBUG
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318"
+  OTEL_SERVICE_NAME: "observatory-api"
+---
+# 2) One replica each: a laptop has little RAM.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend}
+spec: {replicas: 1}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: frontend}
+spec: {replicas: 1}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend}
+spec:
+  template:
+    spec:
+      containers:
+        - name: backend
+          volumeMounts:
+            - {name: sky-data, mountPath: /app/data, readOnly: true}
+      volumes:
+        - name: sky-data
+          hostPath: {path: /mnt/data, type: Directory}
