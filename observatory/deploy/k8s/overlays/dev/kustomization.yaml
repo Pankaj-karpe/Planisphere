@@ -1,0 +1,23 @@
+# The dev overlay: everything from base, plus kind-specific changes.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: observatory
+resources:
+  - ../../base
+patches:
+  - path: patch-dev.yaml
+  # NodePort so kind's extraPortMappings can expose the frontend on localhost:8080.
+  - target: {kind: Service, name: frontend}
+    patch: |-
+      - {op: replace, path: /spec/type, value: NodePort}
+      - {op: add, path: /spec/ports/0/nodePort, value: 30080}
+# kind loads local images by name; tag :dev. In CI (Phase D) this block sets the git SHA tag.
+images:
+  - {name: observatory-backend, newTag: dev}
+  - {name: observatory-web, newTag: dev}
+# Generates the Secret from a git-ignored file. NEVER commit secrets.dev.env.
+secretGenerator:
+  - name: observatory-secrets
+    envs: [secrets.dev.env]
+generatorOptions:
+  disableNameSuffixHash: true   # stable name, because postgres.yaml references it by name

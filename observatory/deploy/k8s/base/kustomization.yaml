@@ -1,0 +1,17 @@
+# Kustomize: base = what is the same everywhere. Overlays patch it per environment, with no
+# copy-pasted YAML and no templating language.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - configmap.yaml
+  - redis.yaml
+  - postgres.yaml
+  - migrate-job.yaml
+  - backend.yaml
+  - worker.yaml
+  - beat.yaml
+  - frontend.yaml
+  - networkpolicy.yaml
+labels:
+  - pairs: {app.kubernetes.io/part-of: observatory}
+    includeSelectors: false   # label objects, but do not rewrite selectors

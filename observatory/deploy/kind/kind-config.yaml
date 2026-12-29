@@ -1,0 +1,16 @@
+# kind = "Kubernetes IN Docker": the cluster's nodes are Docker containers.
+# One control-plane node is enough on a laptop; the extra port mapping lets
+# http://localhost:8080 reach the frontend Service (NodePort 30080) without port-forward.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: observatory
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: C:/Users/panka/Downloads/tech/project_4/observatory/backend/data
+        containerPath: /mnt/data
+        readOnly: true
+    extraPortMappings:
+      - containerPort: 30080   # NodePort on the node
+        hostPort: 8080         # what you open in the browser
+        listenAddress: "127.0.0.1"   # localhost only, not your whole network

@@ -1,0 +1,28 @@
+# Loki stores logs; it indexes only LABELS (namespace, pod), not log text, which makes it far
+# cheaper than Elasticsearch/EFK. Query text with LogQL in Grafana. [verify] values against
+# `helm show values grafana/loki` for your chart version.
+deploymentMode: SingleBinary          # one pod: fine for a laptop / small cluster
+loki:
+  auth_enabled: false
+  commonConfig: {replication_factor: 1}
+  storage: {type: filesystem}
+  schemaConfig:
+    configs:
+      - from: "2024-04-01"
+        store: tsdb
+        object_store: filesystem
+        schema: v13
+        index: {prefix: loki_index_, period: 24h}
+  limits_config: {retention_period: 72h}
+singleBinary:
+  replicas: 1
+  persistence: {enabled: true, size: 5Gi}
+# Turn off components that are for the distributed mode and the chart's self-monitoring.
+backend: {replicas: 0}
+read: {replicas: 0}
+write: {replicas: 0}
+chunksCache: {enabled: false}
+resultsCache: {enabled: false}
+lokiCanary: {enabled: false}
+test: {enabled: false}
+monitoring: {selfMonitoring: {enabled: false}, lokiCanary: {enabled: false}}

@@ -1,0 +1,98 @@
+# Runs on every push and pull request. Nothing here can deploy or push images, so the
+# permissions are read-only: a compromised dependency in a PR cannot write to the repo.
+name: CI
+
+on: 
+  push:
+    branches: [main]    
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push cancels the older run of the same branch (saves minutes).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Throwaway Postgres (with pgvector) and Redis, for the integration tests.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: test, POSTGRES_PASSWORD: test, POSTGRES_DB: test}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://test:test@localhost:5432/test
+      REDIS_URL: redis://localhost:6379/0
+      JWT_SECRET: ci-only-secret-not-used-anywhere-else-0000
+      APP_ENV: test
+      ALLOWED_HOSTS: testserver,localhost,127.0.0.1
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"      # same minor version as the distroless runtime image
+          cache: pip
+          cache-dependency-path: backend/requirements/*.txt
+      - run: pip install -r requirements/dev.txt
+      - name: Lint (ruff)
+        run: ruff check . && ruff format --check .
+      - name: Dependency vulnerabilities (pip-audit)
+        run: pip-audit -r requirements/base.txt
+      - name: Migrate
+        run: python -m alembic upgrade head
+      - name: Tests
+        run: python -m pytest -q -p no:cacheprovider
+  
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Dependency vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
+
+  manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # The dev overlay needs a secrets file that is (rightly) not in git. CI makes a fake one
+      # only to prove that the YAML renders.
+      - name: Render the dev overlay
+        run: |
+          cp deploy/k8s/overlays/dev/secrets.example.env deploy/k8s/overlays/dev/secrets.dev.env
+          kubectl kustomize deploy/k8s/overlays/dev > /tmp/rendered.yaml
+          wc -l /tmp/rendered.yaml
+      - name: Validate against the Kubernetes schema
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -ignore-missing-schemas -summary /tmp/rendered.yaml

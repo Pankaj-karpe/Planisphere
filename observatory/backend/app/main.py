@@ -23,6 +23,7 @@ from app.core.middleware import (
     RequestContextMiddleware,
     SecurityHeadersMiddleware,
 )
+from app.core.tracing import setup_tracing
 from app.db.session import create_engine, create_session_factory
 
 log = logging.getLogger(__name__)
@@ -115,6 +116,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(MetricsMiddleware)
     register_error_handlers(app)
     app.include_router(api_router)
+
+    setup_tracing(app)
     return app
 
 

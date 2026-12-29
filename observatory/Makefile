@@ -45,8 +45,47 @@ graph-seed:
 graph-drafts:
 	$(DC_DEV) --profile app run --rm backend -m scripts.generate_node_drafts --limit 5
 
+k8s-up:
+	kind create cluster --config deploy/kind/kind-config.yaml
+	kubectl create namespace observatory
+
+k8s-images:
+	docker build -t observatory-backend:dev --target runtime backend
+	docker build -t observatory-web:dev --target runtime frontend
+	kind load docker-image observatory-backend:dev observatory-web:dev --name observatory
+
+k8s-apply:
+	kubectl apply -k deploy/k8s/overlays/dev
+
+k8s-status:
+	kubectl -n observatory get pods,svc,pvc
+
+k8s-down:
+	kind delete cluster --name observatory
+
+k8s-seed:
+	kubectl -n observatory exec deploy/backend -- python3 -m scripts.seed_meteor_showers
+	kubectl -n observatory exec deploy/backend -- python3 -m scripts.import_openngc
+	kubectl -n observatory exec deploy/backend -- python3 -m scripts.seed_graph
+
 logs:
 	$(DC_DEV) logs -f
+
+obs-up:
+	helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+	helm repo add grafana https://grafana.github.io/helm-charts
+	helm repo update
+	kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+	helm upgrade --install kps prometheus-community/kube-prometheus-stack -n monitoring -f deploy/observability/values-prometheus.yaml
+	helm upgrade --install loki grafana/loki -n monitoring -f deploy/observability/values-loki.yaml
+	helm upgrade --install promtail grafana/promtail -n monitoring -f deploy/observability/values-promtail.yaml
+	kubectl apply -f deploy/observability/jaeger.yaml -f deploy/observability/servicemonitors.yaml -f deploy/observability/alerts.yaml -f deploy/observability/dashboard-api.yaml
+
+obs-grafana:
+	kubectl -n monitoring port-forward svc/kps-grafana 3001:80
+
+obs-jaeger:
+	kubectl -n observatory port-forward svc/jaeger 16686:16686
 
 ps:
 	$(DC_DEV) ps

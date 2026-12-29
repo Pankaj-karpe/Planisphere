@@ -1,0 +1,29 @@
+# kube-prometheus-stack = Prometheus + Alertmanager + Grafana + node/kube exporters, plus the
+# Operator that turns ServiceMonitor/PrometheusRule objects into Prometheus config. [verify keys
+# against the chart version you install: helm show values prometheus-community/kube-prometheus-stack]
+fullnameOverride: kps 
+grafana:
+  adminPassword: encrypted   # local only; use a Secret in any shared cluster
+  sidecar:
+    dashboards: {enabled: true, label: grafana_dashboard}   # auto-load ConfigMaps with this label
+  additionalDataSources:
+    - name: Loki
+      type: loki
+      url: http://loki-gateway.monitoring.svc.cluster.local
+      access: proxy
+prometheus:
+  prometheusSpec:
+    # By default Prometheus only picks ServiceMonitors/rules labelled with the Helm release.
+    # false = pick up OURS from any namespace.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 3d                      # laptop: do not fill the disk
+    resources: {requests: {cpu: 100m, memory: 400Mi}, limits: {memory: 1Gi}}
+alertmanager:
+  alertmanagerSpec:
+    resources: {requests: {cpu: 20m, memory: 64Mi}}
+# kind exposes these control-plane components on localhost only; scraping them just errors.
+kubeEtcd: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeProxy: {enabled: false}

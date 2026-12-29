@@ -1,0 +1,56 @@
+# Four alerts, each one a question an on-call person must answer. Every alert has a runbook
+# link: an alert without "what do I do now" is just noise.
+# Redis/Postgres readiness comes from kube-state-metrics (installed by the stack).
+# Queue age cannot be measured without a Celery exporter, so the 4th is queue LENGTH via the
+# redis exporter (see the note below); until you add that, it stays inactive.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: observatory-alerts
+  namespace: observatory
+spec:
+  groups:
+    - name: observatory.api
+      rules:
+        - alert: ApiDown
+          # No ready backend pod, or Prometheus cannot scrape any backend at all.
+          expr: |
+            sum(kube_deployment_status_replicas_available{namespace="observatory",deployment="backend"}) == 0
+          for: 2m                      # "for" avoids paging on a 10-second blip
+          labels: {severity: page}
+          annotations:
+            summary: "No API pods are available"
+            runbook: "docs/runbook.md#apidown"
+
+        - alert: ApiHighErrorRate
+          # share of 5xx responses over 5 minutes > 5%, with enough traffic to mean something
+          expr: |
+            sum(rate(observatory_http_requests_total{status=~"5.."}[5m]))
+              / sum(rate(observatory_http_requests_total[5m])) > 0.05
+            and sum(rate(observatory_http_requests_total[5m])) > 0.1
+          for: 5m
+          labels: {severity: page}
+          annotations:
+            summary: "More than 5% of API requests fail"
+            runbook: "docs/runbook.md#apihigherrorrate"
+
+    - name: observatory.data
+      rules:
+        - alert: PostgresNotReady
+          expr: |
+            kube_statefulset_status_replicas_ready{namespace="observatory",statefulset="postgres"} < 1
+          for: 2m
+          labels: {severity: page}
+          annotations:
+            summary: "Postgres is not ready"
+            runbook: "docs/runbook.md#postgresnotready"
+
+        - alert: QueueBacklog
+          # Needs the redis exporter ([verify] metric name for your exporter): list length of the
+          # Celery default queue ("celery") above 100 for 10 minutes means workers are not keeping up.
+          expr: max(redis_key_size{key="celery"}) > 100
+          for: 10m
+          labels: {severity: ticket}
+          annotations:
+            summary: "Celery queue backlog has been above 100 for 10 minutes"
+            runbook: "docs/runbook.md#queuebacklog"

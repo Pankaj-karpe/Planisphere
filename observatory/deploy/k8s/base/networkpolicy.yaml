@@ -1,0 +1,61 @@
+# Default-deny + explicit allows: a compromised pod cannot talk to everything.
+# NOTE: kind's default network plugin does NOT enforce NetworkPolicies, so on kind these are
+# documentation. On GKE (Dataplane V2 / network policy enabled) they are enforced.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-ingress}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+# Only the frontend (and Prometheus, for /metrics) may reach the API.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: backend-ingress}
+spec:
+  podSelector: {matchLabels: {app: backend}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: frontend}}
+      ports: [{port: 8000}]
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}
+      ports: [{port: 9102}]
+---
+# Only app pods may reach the database and Redis.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: data-ingress}
+spec:
+  podSelector:
+    matchExpressions: [{key: app, operator: In, values: [postgres, redis]}]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions: [{key: app, operator: In, values: [backend, worker, beat]}]
+    - from:
+        - podSelector: {matchLabels: {job-name: migrate}}
+---
+# The frontend is the public entry point.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: frontend-ingress}
+spec:
+  podSelector: {matchLabels: {app: frontend}}
+  policyTypes: [Ingress]
+  ingress:
+    - {}
+---
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: jaeger-ingress}
+spec:
+  podSelector: {matchLabels: {app: jaeger}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: backend}}
+      ports: [{port: 4318}]

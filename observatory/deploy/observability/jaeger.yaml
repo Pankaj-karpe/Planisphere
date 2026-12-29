@@ -1,0 +1,33 @@
+# Jaeger "all-in-one": collector + storage (in memory) + UI in one pod. Perfect for learning
+# and demos; traces vanish on restart. A production setup uses a real storage backend.
+# Port 4318 receives OTLP over HTTP (what app/core/tracing.py sends); 16686 is the UI.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: jaeger, namespace: observatory, labels: {app: jaeger}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: jaeger}}
+  template:
+    metadata: {labels: {app: jaeger}}
+    spec:
+      containers:
+        - name: jaeger
+          image: jaegertracing/all-in-one:1.62.0   # [verify] current tag
+          env:
+            - {name: COLLECTOR_OTLP_ENABLED, value: "true"}
+            - {name: MEMORY_MAX_TRACES, value: "5000"}   # cap memory
+          ports:
+            - {name: ui, containerPort: 16686}
+            - {name: otlp-http, containerPort: 4318}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 384Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: jaeger, namespace: observatory}
+spec:
+  selector: {app: jaeger}
+  ports:
+    - {name: ui, port: 16686, targetPort: ui}
+    - {name: otlp-http, port: 4318, targetPort: otlp-http}
